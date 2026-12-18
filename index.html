@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Technical Section Dashboard | Dr. GRD Memorial Library</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/papaparse@5.4.1/papaparse.min.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand-mark">PSG</div>
+    <div>
+      <p class="eyebrow">PSG COLLEGE OF TECHNOLOGY · COIMBATORE</p>
+      <h1>Dr. GRD Memorial Library</h1>
+      <p class="subtitle">Technical Section Dashboard</p>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="intro">
+      <div>
+        <p class="eyebrow">LIBRARY OPERATIONS</p>
+        <h2>Monthly Performance Overview</h2>
+        <p class="muted">Compare monthly technical-processing activities and collection indicators.</p>
+      </div>
+      <div class="status" id="connectionStatus"><span class="status-dot"></span> Connecting to Google Sheets…</div>
+    </section>
+
+    <section class="toolbar panel">
+      <div class="field">
+        <label for="monthOne">First month</label>
+        <select id="monthOne"><option>Loading…</option></select>
+      </div>
+      <div class="field">
+        <label for="monthTwo">Compare with</label>
+        <select id="monthTwo"><option>Loading…</option></select>
+      </div>
+      <button id="refreshButton" class="primary-button">Refresh data</button>
+    </section>
+
+    <section class="section-heading">
+      <div><h3>Key indicators</h3><p class="muted">Figures change when you select different months.</p></div>
+      <span class="year-label" id="academicYear">Academic year: —</span>
+    </section>
+    <section class="kpi-grid" id="kpiGrid">
+      <article class="kpi-card"><span class="kpi-label">Books received</span><strong>—</strong><small>Awaiting data</small></article>
+      <article class="kpi-card"><span class="kpi-label">Books added</span><strong>—</strong><small>Awaiting data</small></article>
+      <article class="kpi-card"><span class="kpi-label">Ready for binding</span><strong>—</strong><small>Awaiting data</small></article>
+      <article class="kpi-card"><span class="kpi-label">Pending from binder</span><strong>—</strong><small>Awaiting data</small></article>
+    </section>
+
+    <section class="charts-grid">
+      <article class="panel chart-panel">
+        <div class="panel-heading"><div><h3>Technical activities</h3><p class="muted">Monthly comparison</p></div></div>
+        <canvas id="activitiesChart"></canvas>
+      </article>
+      <article class="panel chart-panel">
+        <div class="panel-heading"><div><h3>Collection indicators</h3><p class="muted">Monthly comparison</p></div></div>
+        <canvas id="collectionChart"></canvas>
+      </article>
+    </section>
+
+    <section class="panel table-panel">
+      <div class="panel-heading"><div><h3>Detailed monthly comparison</h3><p class="muted">Difference = second selected month minus first selected month.</p></div></div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Indicator</th><th id="monthOneHeading">Month 1</th><th id="monthTwoHeading">Month 2</th><th>Difference</th><th>Trend</th></tr></thead>
+          <tbody id="comparisonBody"><tr><td colspan="5">Waiting for Google Sheets data…</td></tr></tbody>
+        </table>
+      </div>
+    </section>
+
+    <footer>
+      <p>Dr. GRD Memorial Library · PSG College of Technology</p>
+      <p class="muted">Dashboard data is read from the connected Google Sheet. Last refreshed: <span id="lastUpdated">—</span></p>
+    </footer>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
