@@ -1,5 +1,5 @@
 // STEP 1: Paste your published Google Sheets CSV link between the quotation marks below.
-const GOOGLE_SHEETS_CSV_URL = "PASTE_YOUR_PUBLISHED_CSV_LINK_HERE";
+const GOOGLE_SHEETS_CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vTYz7GKCS3NEeSsWYaHmr2IlEcRAJ9jd6oGd084sZRv-clfd_m95Ou5gABRVzJ7oxxvC2DM0ftzPH3S/pub?gid=406226355&single=true&output=csv";
 
 const activityMetrics = [
   ["Books Received", "No. of Books Received"],
